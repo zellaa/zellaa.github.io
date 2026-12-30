@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="$description">
+  <title>$title — zella</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/cobalt.css?v=6">
+  <link rel="stylesheet" href="$stylesheet">
+</head>
+<body class="cobalt article-page $page_class">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="cobalt-sheet">
+    <header class="cobalt-top">
+      <a class="micro" href="/index.html">zella’s page</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/writing.html">Writing</a>
+        <a href="/cv.html">CV</a>
+        <a href="https://github.com/zellaa">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main id="main">
+      <header class="article-heading">
+        <div class="page-art" aria-hidden="true">
+          <img class="heading-empire" src="/assets/empire.jpg" width="1200" height="813" alt="">
+          <img class="heading-voyage" src="/assets/voyage.jpg" width="1400" height="942" alt="">
+          <div class="heading-fade"></div><div class="heading-orbit"></div>
+        </div>
+        <a class="back-link" href="/writing.html#Blogposts">← Back to blogposts</a>
+        $publication_date
+        <h1>$heading</h1>
+        $summary
+        <p><a href="$counterpart">$counterpart_label →</a></p>
+      </header>
+      <div class="paper article-paper">
+        <article id="$content_id" class="$content_class" aria-label="$heading">
+$content
+        </article>
+        <nav class="article-end" aria-label="Portal pages">
+          <a href="$counterpart">$counterpart_label →</a>
+          <a href="#main">Back to top ↑</a>
+        </nav>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <a href="/publickey.asc">GPG / 7B77AE91FD477FE9 <span aria-hidden="true">↗</span></a>
+      <a href="/index.html">zella.</a>
+    </footer>
+  </div>
+</body>
+</html>
