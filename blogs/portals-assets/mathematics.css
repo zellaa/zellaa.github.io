@@ -1,0 +1,14 @@
+.portals-article .article-paper { min-width: 0; }
+.portals-mathematics { min-width: 0; }
+.portals-mathematics section { min-width: 0; }
+.portals-mathematics .equation { display: block; max-width: 100%; overflow-x: auto; padding-block: .6em; }
+.portals-mathematics .inline-equation { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; }
+.portals-mathematics .equation-number { display: block; text-align: right; font-size: .9em; }
+.portals-mathematics math[display="block"] { margin: .4em 0; }
+.portals-mathematics figure { margin: 2em 0; }
+.portals-mathematics img { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+.portals-mathematics .thought-experiment { margin-block: 1.4em; }
+.portals-mathematics figcaption { font-size: .85em; margin-top: .7em; }
+.portals-mathematics .setup-diagram { width: 28rem; }
+.portals-mathematics .frames-diagram { width: 36rem; }
+.portals-mathematics :target { scroll-margin-top: 1rem; }

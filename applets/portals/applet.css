@@ -1,0 +1,105 @@
+.portals-applet { min-width: 0; }
+.portals-applet * { box-sizing: border-box; }
+.portals-applet fieldset { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 22px 0 12px; padding: 8px 0 12px; border: 0; border-bottom: 1px solid #c8c4b8; }
+.portals-applet legend { padding: 0; color: #173e82; font-weight: bold; }
+.portals-applet label { display: inline-flex; gap: 7px; align-items: center; min-height: 44px; cursor: pointer; }
+.portals-applet input { accent-color: #173e82; width: 1rem; height: 1rem; margin: 0; flex-shrink: 0; }
+.portals-applet button { font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; padding: 8px 16px; cursor: pointer; }
+.portals-applet :focus-visible { outline: 3px solid #173e82; outline-offset: 4px; }
+.portals-applet .initial-data { margin-top: 0; }
+.portals-applet .observer-note { font-size: 0.9rem; }
+.portals-applet .animation-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; margin-top: 28px; }
+.portals-applet .animation-layout section { min-width: 0; }
+.portals-applet .view-heading { min-height: 100px; }
+.portals-applet .view-heading h2 { font-size: 1.3rem; line-height: 1.3; margin: 0 0 8px; }
+.portals-applet .clock-reading { margin: 0; font: 0.75rem/1.6 var(--mono, monospace); }
+.portals-applet .scene { display: block; width: 100%; height: auto; border-block: 1px solid #c8c4b8; overflow: visible; }
+.portals-applet .scene-grid { stroke: #d6d2c6; stroke-width: 1; fill: none; }
+.portals-applet .body-shape { fill: #dad7cd; stroke: #242424; stroke-width: 2; }
+.portals-applet .orange .body-shape { fill: #f4f0e4; stroke: #a14600; stroke-width: 3; }
+.portals-applet .blue .body-shape { fill: #f4f0e4; stroke: #173e82; stroke-width: 3; }
+.portals-applet .scene text { fill: #242424; stroke: none; font: 20px/1.4 var(--mono, monospace); }
+.portals-applet .scene .axis-label { font-size: 16px; }
+.portals-applet .selection-halo { fill: none; stroke: none; }
+.portals-applet:has(#body-box:checked) .box .selection-halo,
+.portals-applet:has(#body-orange:checked) .orange .selection-halo,
+.portals-applet:has(#body-blue:checked) .blue .selection-halo,
+.portals-applet:has(#body-portals:checked) :is(.orange, .blue) .selection-halo { stroke: #242424; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.portals-applet .position { transform: translate(var(--before-x), var(--start-y)); }
+.portals-applet:has(#stage-before:checked) .position { transform: translate(var(--before-x), 150px); }
+.portals-applet:has(#stage-after:checked) .position,
+.portals-applet:has(#stage-departure:checked) .position { transform: translate(var(--after-x), 150px); }
+.portals-applet:has(#stage-departed:checked) .position { transform: translate(var(--after-x), var(--end-y)); }
+.portals-applet:has(#stage-approach:checked) .position,
+.portals-applet:has(#stage-departure:checked) .position { animation-duration: 4s; animation-timing-function: linear; animation-fill-mode: both; }
+.portals-applet:has(#observer-orange:checked):has(#stage-approach:checked) .position { animation-name: portals-orange-approach; }
+.portals-applet:has(#observer-box:checked):has(#stage-approach:checked) .position { animation-name: portals-box-approach; }
+.portals-applet:has(#observer-orange:checked):has(#stage-departure:checked) .position { animation-name: portals-orange-departure; }
+.portals-applet:has(#observer-box:checked):has(#stage-departure:checked) .position { animation-name: portals-box-departure; }
+.portals-applet:has(#pause:checked) .position { animation-play-state: paused; }
+.portals-applet .observer-box,
+.portals-applet:has(#observer-box:checked) .observer-orange { display: none; }
+.portals-applet:has(#observer-box:checked) .observer-box { display: inline; }
+.portals-applet:has(#observer-box:checked) p.observer-box { display: block; }
+.portals-applet .clock, .portals-applet .measurement-panel { display: none; }
+.portals-applet .still-clock { display: none; }
+.portals-applet:has(#stage-initial:checked) .clock-initial,
+.portals-applet:has(#stage-approach:checked) .clock-approach,
+.portals-applet:has(#stage-before:checked) .clock-before,
+.portals-applet:has(#stage-after:checked) .clock-after,
+.portals-applet:has(#stage-departure:checked) .clock-departure,
+.portals-applet:has(#stage-departed:checked) .clock-departed { display: inline; }
+.portals-applet:has(#body-box:checked):has(#observer-orange:checked) [data-observer="orange"][data-body="box"],
+.portals-applet:has(#body-orange:checked):has(#observer-orange:checked) [data-observer="orange"][data-body="orange"],
+.portals-applet:has(#body-blue:checked):has(#observer-orange:checked) [data-observer="orange"][data-body="blue"],
+.portals-applet:has(#body-portals:checked):has(#observer-orange:checked) [data-observer="orange"][data-body="portals"],
+.portals-applet:has(#body-box:checked):has(#observer-box:checked) [data-observer="box"][data-body="box"],
+.portals-applet:has(#body-orange:checked):has(#observer-box:checked) [data-observer="box"][data-body="orange"],
+.portals-applet:has(#body-blue:checked):has(#observer-box:checked) [data-observer="box"][data-body="blue"],
+.portals-applet:has(#body-portals:checked):has(#observer-box:checked) [data-observer="box"][data-body="portals"],
+.portals-applet:has(#body-box:checked) [data-observer="lab"][data-body="box"],
+.portals-applet:has(#body-orange:checked) [data-observer="lab"][data-body="orange"],
+.portals-applet:has(#body-blue:checked) [data-observer="lab"][data-body="blue"],
+.portals-applet:has(#body-portals:checked) [data-observer="lab"][data-body="portals"] { display: block; }
+.portals-applet .measurement-panel h3 { font-size: 1.15rem; margin: 18px 0 12px; }
+.portals-applet .measurement-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; margin: 0 0 20px; }
+.portals-applet .measurement-summary dt { font-size: 0.8rem; }
+.portals-applet .measurement-summary dd { margin: 2px 0 0; font: 0.9rem/1.5 var(--mono, monospace); overflow-wrap: anywhere; }
+.portals-applet .phase-after,
+.portals-applet:has(:is(#stage-after, #stage-departure, #stage-departed):checked) .phase-before { display: none; }
+.portals-applet:has(:is(#stage-after, #stage-departure, #stage-departed):checked) .phase-after { display: grid; }
+.portals-applet summary { min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.portals-applet details p { font-size: 0.85rem; }
+.portals-applet .table-scroll, .portals-applet .prepared-equation { max-width: 100%; overflow-x: auto; }
+.portals-applet .table-scroll { margin: 16px 0; }
+.portals-applet table { border-collapse: collapse; width: 100%; font: 0.75rem/1.6 var(--mono, monospace); }
+.portals-applet th, .portals-applet td { text-align: right; padding: 8px; border-bottom: 1px solid #c8c4b8; white-space: nowrap; }
+.portals-applet th:first-child { text-align: left; }
+.portals-applet .prepared-equation { padding: 8px 0; font-size: 0.9rem; }
+@keyframes portals-orange-approach { from { transform: translate(var(--before-x), var(--start-y)); } to { transform: translate(var(--before-x), 150px); } }
+@keyframes portals-box-approach { from { transform: translate(var(--before-x), var(--start-y)); } to { transform: translate(var(--before-x), 150px); } }
+@keyframes portals-orange-departure { from { transform: translate(var(--after-x), 150px); } to { transform: translate(var(--after-x), var(--end-y)); } }
+@keyframes portals-box-departure { from { transform: translate(var(--after-x), 150px); } to { transform: translate(var(--after-x), var(--end-y)); } }
+@media (max-width: 780px) {
+  .portals-applet .animation-layout { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .portals-applet .view-heading { min-height: auto; margin-bottom: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portals-applet:has(#stage-approach:checked) .position { animation: none; transform: translate(var(--before-x), 150px); }
+  .portals-applet:has(#stage-departure:checked) .position { animation: none; transform: translate(var(--after-x), var(--end-y)); }
+  .portals-applet .motion-clock { display: none; }
+  .portals-applet .still-clock { display: inline; }
+}
+
+.portals-applet:has(#observer-orange:checked) [data-pane="observer"].box { --before-x: 160.000000000000px; --after-x: 400.000000000000px; --start-y: 198.566378196000px; --end-y: 78.578855594118px; }
+.portals-applet:has(#observer-orange:checked) [data-pane="observer"].orange { --before-x: 160.000000000000px; --after-x: 160.000000000000px; --start-y: 150.000000000000px; --end-y: 147.143154223765px; }
+.portals-applet:has(#observer-orange:checked) [data-pane="observer"].blue { --before-x: 400.000000000000px; --after-x: 400.000000000000px; --start-y: 198.566378196000px; --end-y: 103.556742162295px; }
+.portals-applet:has(#observer-orange:checked) [data-pane="lab"].box { --before-x: 160.000000000000px; --after-x: 400.000000000000px; --start-y: 150.000000000000px; --end-y: 101.433621804000px; }
+.portals-applet:has(#observer-orange:checked) [data-pane="lab"].orange { --before-x: 160.000000000000px; --after-x: 160.000000000000px; --start-y: 101.433621804000px; --end-y: 196.698440573077px; }
+.portals-applet:has(#observer-orange:checked) [data-pane="lab"].blue { --before-x: 400.000000000000px; --after-x: 400.000000000000px; --start-y: 150.000000000000px; --end-y: 153.237758546400px; }
+.portals-applet:has(#observer-box:checked) [data-pane="observer"].box { --before-x: 280.000000000000px; --after-x: 280.000000000000px; --start-y: 150.000000000000px; --end-y: 150.000000000000px; }
+.portals-applet:has(#observer-box:checked) [data-pane="observer"].orange { --before-x: 280.000000000000px; --after-x: 40.000000000000px; --start-y: 101.433621804000px; --end-y: 220.768151085600px; }
+.portals-applet:has(#observer-box:checked) [data-pane="observer"].blue { --before-x: 520.000000000000px; --after-x: 280.000000000000px; --start-y: 150.000000000000px; --end-y: 200.589977287500px; }
+.portals-applet:has(#observer-box:checked) [data-pane="lab"].box { --before-x: 160.000000000000px; --after-x: 400.000000000000px; --start-y: 150.000000000000px; --end-y: 101.433621804000px; }
+.portals-applet:has(#observer-box:checked) [data-pane="lab"].orange { --before-x: 160.000000000000px; --after-x: 160.000000000000px; --start-y: 101.433621804000px; --end-y: 196.698440573077px; }
+.portals-applet:has(#observer-box:checked) [data-pane="lab"].blue { --before-x: 400.000000000000px; --after-x: 400.000000000000px; --start-y: 150.000000000000px; --end-y: 153.237758546400px; }

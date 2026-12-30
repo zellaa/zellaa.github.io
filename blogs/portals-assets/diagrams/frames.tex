@@ -1,0 +1,32 @@
+\documentclass[dvisvgm]{article}
+\usepackage{tikz,amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\pagestyle{empty}
+\setlength{\textwidth}{18cm}
+\setlength{\parindent}{0pt}
+\begin{document}
+\begin{tikzpicture}[>=Latex,font=\small,line width=.7pt,
+  state/.style={draw,align=center,minimum width=2.9cm,minimum height=1.9cm}]
+  \node[state] (labin) at (0,0)
+    {$\boldsymbol P_{\mathrm{Box}}^{[\mathrm{Lab}]}(0^-)$\\[5pt]
+     $\begin{pmatrix}mc\\0\end{pmatrix}$};
+  \node[state] (orange) at (4.5,0)
+    {$\boldsymbol P_{\mathrm{Box}}^{[\mathrm{Orange}]}(0^-)$\\[5pt]
+     $\begin{pmatrix}\gamma mc\\+\gamma mV\end{pmatrix}$};
+  \node[state] (blue) at (9,0)
+    {$\boldsymbol P_{\mathrm{Box}}^{[\mathrm{Blue}]}(0^+)$\\[5pt]
+     $\begin{pmatrix}\gamma mc\\+\gamma mV\end{pmatrix}$};
+  \node[state] (labout) at (13.5,0)
+    {$\boldsymbol P_{\mathrm{Box}}^{[\mathrm{Lab}]}(0^+)$\\[5pt]
+     $\begin{pmatrix}\gamma mc\\+\gamma mV\end{pmatrix}$};
+  \draw[->] (labin.east) -- (orange.west)
+    node[midway,above=5pt,align=center,font=\scriptsize] {boost\\$\Lambda(-V)$};
+  \draw[->] (orange.east) -- (blue.west)
+    node[midway,above=5pt,align=center,font=\scriptsize] {conditions\\2 and 3};
+  \draw[->] (blue.east) -- (labout.west)
+    node[midway,above=5pt,align=center,font=\scriptsize] {boost\\$\Lambda(0)$};
+  \node[anchor=north,align=center] at (6.75,-1.35)
+    {Columns show $(E/c,p_y)^{\mathsf T}$; $p_x=p_z=0$.\\
+     Orange and Blue denote the mouths' initial rest frames.};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass[dvisvgm]{article}
+\usepackage{tikz,amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\definecolor{portalorange}{RGB}{190,80,0}
+\definecolor{portalblue}{RGB}{23,100,172}
+\pagestyle{empty}
+\setlength{\textwidth}{18cm}
+\setlength{\parindent}{0pt}
+\begin{document}
+\begin{tikzpicture}[>=Latex,font=\small,line width=.7pt]
+  \node[anchor=west] at (.1,5.2) {Lab frame, $t=-T<0$};
+  \draw[->] (.3,.5) -- (1.25,.5) node[right] {$x$};
+  \draw[->] (.3,.5) -- (.3,1.45) node[above] {$+y$};
+
+  \draw[portalorange,thick,fill=white] (3,4.2) ellipse (1.05 and .16);
+  \node at (3,4.75) {Orange};
+  \draw[->,portalorange,thick] (4.3,4.2) -- (4.3,3.15)
+    node[midway,right,text=black] {$\mathbf v_{\mathrm{Orange}}(-T)=-V\hat{\mathbf y}$};
+  \draw[portalorange,dashed] (3,3.95) -- (3,2.5);
+  \draw[fill=white] (2.78,2.05) rectangle (3.22,2.49);
+  \node[below] at (3,1.92) {Box: $\mathbf v_{\mathrm{Box}}(-T)=\mathbf 0$};
+
+  \draw[portalblue,thick,fill=white] (10.1,1.35) ellipse (1.05 and .16);
+  \node[below] at (10.1,.95) {Blue: $\mathbf v_{\mathrm{Blue}}(-T)=\mathbf 0$};
+\end{tikzpicture}
+\end{document}
