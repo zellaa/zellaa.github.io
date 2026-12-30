@@ -1,6 +1,3 @@
-.portals-article .article-paper { min-width: 0; }
-.portals-mathematics { min-width: 0; }
-.portals-mathematics section { min-width: 0; }
 .portals-mathematics .equation { display: block; max-width: 100%; overflow-x: auto; padding-block: .6em; }
 .portals-mathematics .inline-equation { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; }
 .portals-mathematics .equation-number { display: block; text-align: right; font-size: .9em; }
